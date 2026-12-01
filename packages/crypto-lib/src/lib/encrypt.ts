@@ -1,0 +1,56 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+/**
+ * Copyright © 2022-2023 The Crypto Service Suite. All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0 OR MIT
+ */
+
+import * as openpgp from "openpgp";
+import { unlockPrivateKey } from "../key/keystore";
+import * as types from "../types/types";
+
+/**
+ * ### encrypt
+ *
+ * Encrypts a message using public keys, passwords or both at once.
+ * At least one of `encryptionKeys` or `passwords` must be specified.
+ * If signing keys are specified, those will be used to sign the message.
+ *
+ * @public
+ * @param data - Data to be encrypted.
+ * @returns {Promise<String>}     - Encrypted message as an armored string.
+ */
+export const encrypt = async (data: types.dataEncrypt): Promise<string> => {
+  const {
+    message,
+    passphrase,
+    publicKey: publicKeyBase64,
+    privateKey: privateKeyBase64,
+  } = data;
+
+  const publicKeyArmored = Buffer.from(publicKeyBase64, "base64").toString(
+    "latin1",
+  );
+  const publicKey = await openpgp.readKey({ armoredKey: publicKeyArmored });
+
+  const pgpMessage = await openpgp.createMessage({ text: message });
+  const encryptOptions = {
+    message: pgpMessage,
+    encryptionKeys: publicKey,
+  } as Parameters<typeof openpgp.encrypt>[0];
+
+  if (privateKeyBase64) {
+    const privateKeyArmored = Buffer.from(privateKeyBase64, "base64").toString(
+      "latin1",
+    );
+    encryptOptions.signingKeys = await unlockPrivateKey(
+      privateKeyArmored,
+      passphrase,
+    );
+  }
+
+  const encrypted = await openpgp.encrypt(encryptOptions);
+  return encrypted as unknown as string;
+};
+
+/** Default export of the encrypt function. */
+export default encrypt;

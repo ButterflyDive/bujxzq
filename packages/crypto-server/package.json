@@ -1,0 +1,115 @@
+{
+  "name": "@sebastienrousseau/crypto-server",
+  "version": "0.0.42",
+  "description": "Fastify REST API for cryptography as a service: post-quantum ML-KEM and ML-DSA, encryption, signing, hashing and KMS endpoints, with OpenAPI docs, API key or JWT auth, rate limiting and OpenTelemetry.",
+  "author": "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>",
+  "license": "MIT OR Apache-2.0",
+  "homepage": "https://crypto-server.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sebastienrousseau/crypto-service.git",
+    "directory": "packages/crypto-server"
+  },
+  "bugs": {
+    "url": "https://github.com/sebastienrousseau/crypto-service/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "type": "commonjs",
+  "main": "./dist/server.js",
+  "types": "./dist/server.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/server.d.ts",
+      "require": "./dist/server.js",
+      "default": "./dist/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "bin": {
+    "crypto-server": "dist/index.js"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.d.ts.map"
+  ],
+  "scripts": {
+    "build": "tsc --build tsconfig.json",
+    "clean": "rimraf ./coverage ./dist ./docs",
+    "lint": "eslint src __tests__",
+    "lint:fix": "eslint --cache --fix src __tests__",
+    "format": "prettier --write src/**/*.ts",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "start": "node dist/index.js",
+    "test": "c8 --check-coverage --statements 100 --lines 100 --branches 100 --functions 100 --reporter=lcov --reporter=text mocha --config=.mocharc.cjs",
+    "test:run": "mocha --config=.mocharc.cjs",
+    "docs": "typedoc"
+  },
+  "dependencies": {
+    "@fastify/accepts": "^5.0.7",
+    "@fastify/compress": "^9.3.1",
+    "@fastify/cors": "^11.4.1",
+    "@fastify/etag": "^6.2.2",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/jwt": "^10.2.9",
+    "@fastify/otel": "^0.21.4",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/swagger": "^9.9.6",
+    "@fastify/swagger-ui": "^6.1.4",
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "^0.223.1",
+    "@opentelemetry/exporter-trace-otlp-http": "^0.223.1",
+    "@opentelemetry/instrumentation-http": "^0.223.1",
+    "@opentelemetry/resources": "^2.12.1",
+    "@opentelemetry/sdk-metrics": "^2.12.1",
+    "@opentelemetry/sdk-node": "^0.223.1",
+    "@opentelemetry/semantic-conventions": "^1.45.0",
+    "@sebastienrousseau/crypto-kms": "workspace:*",
+    "@sebastienrousseau/crypto-lib": "workspace:*",
+    "fastify": "^5.12.8",
+    "fastify-healthcheck": "^5.1.0",
+    "pino": "10.4.0"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/chai-as-promised": "^8.0.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.7",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "c8": "^12.0.0",
+    "chai": "^6.3.0",
+    "chai-as-promised": "^8.0.2",
+    "fast-check": "^4.11.0",
+    "mocha": "^12.0.3",
+    "openpgp": "^6.3.3",
+    "prettier": "^3.10.2",
+    "rimraf": "^6.1.4",
+    "ts-node": "^10.9.2",
+    "typedoc": "^0.28.20",
+    "typescript": "~5.9.3"
+  },
+  "keywords": [
+    "fastify",
+    "rest-api",
+    "cryptography",
+    "encryption",
+    "post-quantum",
+    "pqc",
+    "ml-kem",
+    "ml-dsa",
+    "openapi",
+    "microservice",
+    "opentelemetry",
+    "jwt",
+    "kms",
+    "openpgp"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "private": false
+}

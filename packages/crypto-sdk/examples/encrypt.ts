@@ -1,0 +1,36 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// Copyright (c) 2022-2026 The Crypto Service Suite. All rights reserved.
+
+/**
+ * Encrypt and decrypt data with AES-256-GCM via the Crypto SDK.
+ *
+ * Run: `npx ts-node examples/encrypt.ts`
+ * Requires: crypto-server running on http://localhost:3000
+ */
+
+import { header, task, summary, createClient } from "./support";
+
+const client = createClient();
+
+async function main() {
+  header("crypto-sdk -- encrypt");
+
+  const key = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+  const plaintext = "Sensitive message that must be encrypted";
+
+  const encrypted = await task("Encrypt plaintext with XChaCha20-Poly1305", async () => {
+    return client.encrypt({ key, plaintext });
+  });
+
+  await task("Decrypt ciphertext", async () => {
+    const decrypted = await client.decrypt({ key, ciphertext: encrypted.data.ciphertext });
+    if (decrypted.data.plaintext !== plaintext) {
+      throw new Error("Round-trip mismatch");
+    }
+  });
+
+  summary(2);
+}
+
+main().catch(console.error);

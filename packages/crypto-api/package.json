@@ -1,0 +1,113 @@
+{
+  "author": "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>",
+  "autoupdate": {
+    "fileMap": [
+      {
+        "basePath": "dist",
+        "files": [
+          "**/*"
+        ]
+      }
+    ],
+    "source": "git",
+    "target": "git://github.com/sebastienrousseau/crypto-service.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sebastienrousseau/crypto-service/issues"
+  },
+  "description": "TypeScript types for Postman collections and a converter that turns a Postman collection into Markdown API documentation. Not the crypto-server request/response contract: that is the server's OpenAPI document.",
+  "dependencies": {
+    "minimist": "^1.2.8"
+  },
+  "devDependencies": {
+    "@sebastienrousseau/c8-config": "^0.0.9",
+    "@sebastienrousseau/eslint-config": "^0.0.9",
+    "@sebastienrousseau/jsdoc-config": "^0.0.9",
+    "@sebastienrousseau/markdownlint-config": "^0.0.9",
+    "@sebastienrousseau/mocha-config": "^0.0.9",
+    "@sebastienrousseau/prettier-config": "^0.0.9",
+    "@types/chai": "^5.2.3",
+    "@types/chai-as-promised": "^8.0.2",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.7",
+    "c8": "^12.0.0",
+    "chai": "^6.3.0",
+    "chai-as-promised": "^8.0.2",
+    "filesizes": "^0.1.2",
+    "mocha": "^12.0.3",
+    "prettier": "^3.10.2",
+    "rimraf": "^6.1.4",
+    "ts-node": "^10.9.1",
+    "typedoc": "^0.28.20",
+    "typedoc-plugin-missing-exports": "^4.1.4",
+    "typescript": "~5.9.3"
+  },
+  "directories": {
+    "src": "./src",
+    "test": "__tests__"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "dist/**/*.d.ts.map"
+  ],
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/sebastienrousseau"
+    },
+    {
+      "type": "paypal",
+      "url": "https://paypal.me/wwdseb"
+    }
+  ],
+  "homepage": "https://crypto-api.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sebastienrousseau/crypto-service.git",
+    "directory": "packages/crypto-api"
+  },
+  "keywords": [
+    "postman",
+    "postman-collection",
+    "markdown",
+    "api-documentation",
+    "typescript",
+    "types"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "license_URI": "http://www.opensource.org/licenses/mit-license.php",
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "name": "@sebastienrousseau/crypto-api",
+  "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc --build tsconfig.json",
+    "clean": "rimraf ./coverage ./dist ./docs",
+    "format": "prettier --write src/**/*.ts",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "lint": "eslint src __tests__",
+    "lint:fix": "eslint --cache --fix src __tests__",
+    "start": "node dist/index.js",
+    "test": "c8 --check-coverage --statements 100 --lines 100 --branches 100 --functions 100 --reporter=lcov --reporter=text mocha --config=.mocharc.cjs",
+    "test:run": "mocha --config=.mocharc.cjs",
+    "docs": "typedoc"
+  },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
+  "version": "0.0.42"
+}

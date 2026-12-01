@@ -1,0 +1,5 @@
+*.json
+/.git/
+/.github/
+/assets/
+/node_modules/

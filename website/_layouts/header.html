@@ -1,0 +1,72 @@
+<!-- 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh -->
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Crypto Service documentation home">
+      <span class="brand-text">Crypto Service<span class="brand-dot" aria-hidden="true">.</span> Docs</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu">
+        <span class="visually-hidden">Menu</span>
+        <svg class="icon-open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="5" x2="19" y2="19" /><line x1="19" y1="5" x2="5" y2="19" /></svg>
+      </button>
+
+      <ul class="nav-menu" id="navMenu">
+        <li class="nav-item"><a class="nav-link" href="/">Docs home</a></li>
+
+        <li class="nav-item has-panel">
+          <a class="nav-link" href="/#packages">Packages</a>
+          <button class="nav-disclosure" type="button" aria-expanded="false" aria-controls="panel-packages">
+            <span class="visually-hidden">Packages menu</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div class="nav-panel" id="panel-packages" hidden>
+            <p class="panel-heading">Primitives and runtimes</p>
+            <ul class="panel-grid panel-grid-compact">
+              <li><a class="panel-item" href="/packages/crypto-lib/index.html"><span class="panel-text"><span class="panel-title">crypto-lib</span><span class="panel-desc">ML-KEM, ML-DSA, SLH-DSA, HPKE and classical primitives.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-edge/index.html"><span class="panel-text"><span class="panel-title">crypto-edge</span><span class="panel-desc">Cloudflare Workers, Vercel Edge, Deno, Bun and browsers.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-wasm/index.html"><span class="panel-text"><span class="panel-title">crypto-wasm</span><span class="panel-desc">Accelerator interface only; ships no WebAssembly module yet.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-testing/index.html"><span class="panel-text"><span class="panel-title">crypto-testing</span><span class="panel-desc">Deterministic keys, test vectors, mocks and fixtures.</span></span></a></li>
+            </ul>
+            <p class="panel-heading">Service and clients</p>
+            <ul class="panel-grid panel-grid-compact">
+              <li><a class="panel-item" href="/packages/crypto-server/index.html"><span class="panel-text"><span class="panel-title">crypto-server</span><span class="panel-desc">Self-hosted Fastify REST service over crypto-lib.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-sdk/index.html"><span class="panel-text"><span class="panel-title">crypto-sdk</span><span class="panel-desc">Zero-dependency fetch client for crypto-server.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-cli/index.html"><span class="panel-text"><span class="panel-title">crypto-cli</span><span class="panel-desc">Subcommands for scripts and CI, plus an interactive menu.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-middleware/index.html"><span class="panel-text"><span class="panel-title">crypto-middleware</span><span class="panel-desc">Express and Fastify request and response encryption.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-api/index.html"><span class="panel-text"><span class="panel-title">crypto-api</span><span class="panel-desc">Postman collection types and a Markdown converter.</span></span></a></li>
+            </ul>
+            <p class="panel-heading">Keys and data</p>
+            <ul class="panel-grid panel-grid-compact">
+              <li><a class="panel-item" href="/packages/crypto-kms/index.html"><span class="panel-text"><span class="panel-title">crypto-kms</span><span class="panel-desc">KMS interface: AWS, Google Cloud, Vault Transit, local.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-prisma/index.html"><span class="panel-text"><span class="panel-title">crypto-prisma</span><span class="panel-desc">Prisma Client extension for field encryption.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-typeorm/index.html"><span class="panel-text"><span class="panel-title">crypto-typeorm</span><span class="panel-desc">TypeORM @EncryptedColumn() decorator.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-cbom/index.html"><span class="panel-text"><span class="panel-title">crypto-cbom</span><span class="panel-desc">CycloneDX 1.6 and SPDX 3.0 CBOM generator.</span></span></a></li>
+            </ul>
+            <p class="panel-heading">Front end</p>
+            <ul class="panel-grid panel-grid-compact">
+              <li><a class="panel-item" href="/packages/crypto-react/index.html"><span class="panel-text"><span class="panel-title">crypto-react</span><span class="panel-desc">React hooks for client-side cryptography.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-vue/index.html"><span class="panel-text"><span class="panel-title">crypto-vue</span><span class="panel-desc">Vue 3 composables for client-side cryptography.</span></span></a></li>
+            </ul>
+            <p class="panel-heading">Tooling and AI</p>
+            <ul class="panel-grid panel-grid-compact">
+              <li><a class="panel-item" href="/packages/crypto-mcp/index.html"><span class="panel-text"><span class="panel-title">crypto-mcp</span><span class="panel-desc">Model Context Protocol server over stdio for AI agents.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-lsp/index.html"><span class="panel-text"><span class="panel-title">crypto-lsp</span><span class="panel-desc">Flags weak and quantum-vulnerable cryptography in editors.</span></span></a></li>
+              <li><a class="panel-item" href="/packages/crypto-benchmarks/index.html"><span class="panel-text"><span class="panel-title">crypto-benchmarks</span><span class="panel-desc">Classical versus post-quantum benchmarks.</span></span></a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="/standards/">Standards</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://crypto-service.co/sdks/">Language SDKs</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://crypto-service.co/">crypto-service.co</a></li>
+      </ul>
+
+      <span data-ssg-search></span>
+
+      <a class="btn btn-primary btn-cta" href="https://github.com/sebastienrousseau/crypto-service">View source</a>
+    </nav>
+  </div>
+</header>

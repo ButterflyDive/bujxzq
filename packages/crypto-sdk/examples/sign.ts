@@ -1,0 +1,44 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// Copyright (c) 2022-2026 The Crypto Service Suite. All rights reserved.
+
+/**
+ * Generate a key pair, sign a message, and verify the signature.
+ *
+ * Run: `npx ts-node examples/sign.ts`
+ * Requires: crypto-server running on http://localhost:3000
+ */
+
+import { header, task, summary, createClient } from "./support";
+
+const client = createClient();
+
+async function main() {
+  header("crypto-sdk -- sign");
+
+  const message = "This message is authentic";
+
+  const keys = await task("Generate Ed25519 key pair", async () => {
+    return client.generateKeyPair({ algorithm: "ed25519" });
+  });
+
+  const signed = await task("Sign message with Ed25519", async () => {
+    // The private key never leaves the server: sign by keyId.
+    return client.sign({ keyId: keys.data.keyId, message });
+  });
+
+  await task("Verify Ed25519 signature", async () => {
+    const { data } = await client.verify({
+      publicKey: keys.data.publicKey,
+      message,
+      signature: signed.data.signature,
+    });
+    if (!data.valid) {
+      throw new Error("Signature verification failed");
+    }
+  });
+
+  summary(3);
+}
+
+main().catch(console.error);

@@ -1,0 +1,20 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+site_name = "crypto-service"
+site_title = "Crypto Service Documentation — Technical Documentation & API Reference"
+site_description = "Developer documentation, interactive TypeDoc API references, and architecture guides across all 18 lockstep packages of the Crypto Service Suite."
+base_url = "https://docs.crypto-service.co"
+language = "en-GB"
+
+content_dir = "website/content"
+template_dir = "website/_layouts"
+output_dir = "public"
+
+[agents]
+agents_txt = true
+ai_plugin = true
+
+[agents.mcp]
+enabled = true
+
+[edge_headers]
+targets = ["cloudflare", "netlify"]
